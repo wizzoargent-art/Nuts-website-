@@ -4,21 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NTTS Namibia</title>
+
 <script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 </head>
 
 <body class="bg-gray-100 text-gray-900">
 
-<!-- HEADER -->
-<header class="bg-black text-white p-4 flex justify-between">
+<!-- HEADER + MENU -->
+<header class="bg-black text-white p-4 flex justify-between items-center">
   <h1 class="font-bold text-xl">NTTS Namibia</h1>
-  <button onclick="openAdmin()" class="bg-orange-500 px-3 py-1 rounded">
-    Admin
-  </button>
+
+  <nav class="space-x-4 text-sm">
+    <a href="#vehicles">Vehicles</a>
+    <a href="#booking">Book</a>
+    <a href="#info">Info</a>
+    <button onclick="openAdmin()" class="bg-orange-500 px-2 py-1 rounded">
+      Admin
+    </button>
+  </nav>
 </header>
 
 <!-- HERO -->
-<section class="p-10 text-center bg-cover bg-center text-white"
+<section class="p-10 text-center text-white bg-cover bg-center"
 style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');">
 
   <div class="bg-black/60 p-10 rounded-xl">
@@ -27,33 +38,58 @@ style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3
   </div>
 </section>
 
+<!-- BUSINESS INFO -->
+<section id="info" class="p-6 bg-white mt-4 rounded">
+  <h2 class="text-xl font-bold mb-3">Business Information</h2>
+
+  <p><b>📍 Location:</b> Windhoek, Namibia</p>
+
+  <a href="https://www.google.com/maps?q=Windhoek+Namibia"
+     target="_blank"
+     class="text-blue-600 underline">
+     Open in Google Maps
+  </a>
+
+  <p class="mt-2"><b>📞 Call:</b> +264 81 340 9433</p>
+
+  <h3 class="mt-3 font-bold">🕒 Working Hours</h3>
+  <p>Monday – Friday: 08:00 – 17:00</p>
+  <p>Saturday: Closed</p>
+  <p>Sunday: Closed</p>
+</section>
+
+<!-- NOTICE -->
+<div class="p-4 bg-yellow-100 text-sm">
+⚠️ All bookings are subject to availability confirmation by NTTS Namibia.
+</div>
+
 <!-- VEHICLES -->
-<section class="p-6">
+<section id="vehicles" class="p-6">
   <h2 class="text-xl font-bold mb-4">Available Vehicles</h2>
 
   <div class="grid md:grid-cols-3 gap-4">
 
     <div class="bg-white p-4 shadow rounded">
-      <h3 class="font-bold">Toyota Hilux</h3>
-      <p>N$ 1200 / day</p>
-      <button onclick="book('Toyota Hilux')" class="bg-green-600 text-white px-3 py-2 mt-2 rounded">
-        Book Now
+      <h3 class="font-bold">Toyota Hilux 4x4</h3>
+      <p class="text-gray-600">Available for rental</p>
+      <button onclick="book('Toyota Hilux 4x4')" class="bg-green-600 text-white px-3 py-2 mt-2 rounded">
+        Request Booking
       </button>
     </div>
 
     <div class="bg-white p-4 shadow rounded">
-      <h3 class="font-bold">Land Cruiser</h3>
-      <p>N$ 1800 / day</p>
-      <button onclick="book('Land Cruiser')" class="bg-green-600 text-white px-3 py-2 mt-2 rounded">
-        Book Now
+      <h3 class="font-bold">Land Cruiser 4x4</h3>
+      <p class="text-gray-600">Available for rental</p>
+      <button onclick="book('Land Cruiser 4x4')" class="bg-green-600 text-white px-3 py-2 mt-2 rounded">
+        Request Booking
       </button>
     </div>
 
     <div class="bg-white p-4 shadow rounded">
       <h3 class="font-bold">SUV Comfort</h3>
-      <p>N$ 900 / day</p>
-      <button onclick="book('SUV')" class="bg-green-600 text-white px-3 py-2 mt-2 rounded">
-        Book Now
+      <p class="text-gray-600">Available for rental</p>
+      <button onclick="book('SUV Comfort')" class="bg-green-600 text-white px-3 py-2 mt-2 rounded">
+        Request Booking
       </button>
     </div>
 
@@ -61,97 +97,134 @@ style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3
 </section>
 
 <!-- BOOKING FORM -->
-<section class="p-6 bg-white">
-  <h2 class="text-xl font-bold mb-4">Quick Booking</h2>
+<section id="booking" class="p-6 bg-white">
+  <h2 class="text-xl font-bold mb-4">Request a Quote</h2>
 
   <input id="name" placeholder="Full Name" class="border p-2 w-full mb-2">
   <input id="phone" placeholder="Phone Number" class="border p-2 w-full mb-2">
-  <input id="dates" placeholder="Dates (e.g. 10-15 June)" class="border p-2 w-full mb-2">
+  <input id="dates" placeholder="Dates (e.g. 10–15 June)" class="border p-2 w-full mb-2">
   <input id="vehicle" placeholder="Vehicle Selected" class="border p-2 w-full mb-2">
 
   <button onclick="submitBooking()" class="bg-orange-500 text-white px-4 py-2 rounded">
-    Submit Booking
+    Request Quote
   </button>
 </section>
 
 <!-- LIVE BOOKINGS -->
 <section class="p-6">
   <h2 class="font-bold">Live Bookings</h2>
-  <div id="list" class="mt-4"></div>
+  <div id="list"></div>
 </section>
 
-<!-- ADMIN -->
-<div id="adminPanel" class="hidden fixed inset-0 bg-black/80 p-10">
-  <div class="bg-white p-6 rounded max-w-xl mx-auto">
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="hidden fixed inset-0 bg-black/70 p-10">
 
-    <h2 class="font-bold text-xl">Admin Login</h2>
-    <input id="adminPass" placeholder="Password" class="border p-2 w-full mt-2">
+  <div class="bg-white p-6 max-w-md mx-auto rounded">
 
-    <button onclick="login()" class="bg-black text-white px-4 py-2 mt-2">
+    <h2 class="text-xl font-bold">Admin Login</h2>
+
+    <input id="adminPass" type="password"
+      placeholder="Enter password"
+      class="border p-2 w-full mt-2">
+
+    <button onclick="loginAdmin()"
+      class="bg-black text-white px-4 py-2 mt-3 w-full">
       Login
     </button>
 
     <div id="adminContent" class="hidden mt-4">
-      <h3 class="font-bold">Bookings</h3>
+      <h3 class="font-bold">Bookings Control</h3>
       <div id="adminList"></div>
     </div>
 
-    <button onclick="closeAdmin()" class="text-red-500 mt-4">Close</button>
+    <button onclick="closeAdmin()" class="mt-3 text-red-500">
+      Close
+    </button>
 
   </div>
 </div>
 
-<!-- SCRIPT -->
 <script>
-let bookings = [];
+/* FIREBASE */
+const firebaseConfig = {
+  apiKey: "AIzaSyDcGsPkONNgUlAqY4gZwTPtbXHg7qMyiNw",
+  authDomain: "ntts-business.firebaseapp.com",
+  projectId: "ntts-business",
+  storageBucket: "ntts-business.firebasestorage.app",
+  messagingSenderId: "814879443432",
+  appId: "1:814879443432:web:9ee5e2a13927ff34ab3c5d"
+};
 
-// BOOK VEHICLE
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* SELECT VEHICLE */
 function book(v){
   document.getElementById("vehicle").value = v;
 }
 
-// SUBMIT BOOKING
-function submitBooking(){
+/* SUBMIT BOOKING */
+async function submitBooking(){
 
-  let name = document.getElementById("name").value;
-  let phone = document.getElementById("phone").value;
-  let dates = document.getElementById("dates").value;
-  let vehicle = document.getElementById("vehicle").value;
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const dates = document.getElementById("dates").value;
+  const vehicle = document.getElementById("vehicle").value;
 
   if(!name || !phone || !vehicle){
-    alert("Fill all fields");
+    alert("Please fill all fields");
     return;
   }
 
-  let b = {name, phone, dates, vehicle};
-  bookings.push(b);
+  const booking = {
+    name,
+    phone,
+    dates,
+    vehicle,
+    status: "Pending",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
 
-  render();
+  await db.collection("bookings").add(booking);
 
-  // WhatsApp (YOUR NUMBER)
-  let msg = `NTTS BOOKING:%0AName: ${name}%0APhone: ${phone}%0AVehicle: ${vehicle}%0ADates: ${dates}`;
-  window.open(`https://wa.me/264811481458?text=${msg}`, "_blank");
+  let msg =
+`🚗 NTTS BOOKING REQUEST
+Name: ${name}
+Phone: ${phone}
+Vehicle: ${vehicle}
+Dates: ${dates}
 
-  alert("Booking sent!");
+Please send availability and quotation.`;
+
+  window.open(`https://wa.me/264811481458?text=${encodeURIComponent(msg)}`, "_blank");
+
+  alert("Request sent!");
 }
 
-// RENDER
-function render(){
-  let list = document.getElementById("list");
+/* LIVE BOOKINGS */
+db.collection("bookings")
+.orderBy("createdAt","desc")
+.onSnapshot(snapshot => {
+
+  const list = document.getElementById("list");
   list.innerHTML = "";
 
-  bookings.forEach(b=>{
+  snapshot.forEach(doc => {
+    const b = doc.data();
+
     list.innerHTML += `
       <div class="bg-white p-2 m-2 shadow rounded">
-        ${b.name} - ${b.vehicle} - ${b.dates}
+        <b>${b.name}</b><br>
+        🚙 ${b.vehicle}<br>
+        📅 ${b.dates}<br>
+        📌 ${b.status}
       </div>
     `;
   });
 
-  renderAdmin();
-}
+});
 
-// ADMIN
+/* ADMIN */
 function openAdmin(){
   document.getElementById("adminPanel").classList.remove("hidden");
 }
@@ -160,32 +233,49 @@ function closeAdmin(){
   document.getElementById("adminPanel").classList.add("hidden");
 }
 
-function login(){
-  let pass = document.getElementById("adminPass").value;
+function loginAdmin(){
+  const pass = document.getElementById("adminPass").value;
 
   if(pass === "ntts123"){
     document.getElementById("adminContent").classList.remove("hidden");
-    renderAdmin();
+    loadAdmin();
   } else {
     alert("Wrong password");
   }
 }
 
-function renderAdmin(){
-  let adminList = document.getElementById("adminList");
-  adminList.innerHTML = "";
+function loadAdmin(){
+  const adminList = document.getElementById("adminList");
 
-  bookings.forEach(b=>{
-    adminList.innerHTML += `
-      <div class="border p-2 mt-2">
-        <b>${b.name}</b> | ${b.vehicle} | ${b.dates}
-      </div>
-    `;
+  db.collection("bookings")
+  .orderBy("createdAt","desc")
+  .onSnapshot(snapshot => {
+
+    adminList.innerHTML = "";
+
+    snapshot.forEach(doc => {
+      const b = doc.data();
+      const id = doc.id;
+
+      adminList.innerHTML += `
+        <div class="border p-2 mt-2">
+          <b>${b.name}</b><br>
+          ${b.vehicle}<br>
+          ${b.dates}<br>
+          <button onclick="deleteBooking('${id}')"
+            class="text-red-500">
+            Delete
+          </button>
+        </div>
+      `;
+    });
+
   });
 }
 
-// INIT
-render();
+function deleteBooking(id){
+  db.collection("bookings").doc(id).delete();
+}
 </script>
 
 </body>
